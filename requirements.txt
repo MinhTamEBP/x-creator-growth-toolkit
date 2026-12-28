@@ -1,0 +1,2 @@
+# Windows may not provide the IANA timezone database required by zoneinfo.
+tzdata; platform_system == "Windows"
