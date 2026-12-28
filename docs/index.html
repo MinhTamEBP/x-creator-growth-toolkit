@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free, local-first tools for independent creators: time zones, analytics, hooks, planning and formatting.">
+<title>Creator Toolkit — Open-source creator tools</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<a class="brand" href="#scheduler"><div class="mark" aria-hidden="true">CT</div><div>Creator Toolkit<small>Open source · v1.1</small></div></a>
+<nav aria-label="Creator tools">
+<button class="nav active" data-view="scheduler">Time zones</button>
+<button class="nav" data-view="analytics">Analytics</button>
+<button class="nav" data-view="hooks">Hook library</button>
+<button class="nav" data-view="planner">Content planner</button>
+<button class="nav" data-view="formatter">Post formatter</button>
+</nav>
+<div class="sidebar-foot"><div class="privacy"><i></i> Local-only processing</div><p>No sign-in, no API, no automatic posting.</p><a href="https://github.com/MinhTamEBP/x-creator-growth-toolkit" target="_blank" rel="noopener">GitHub repository</a></div>
+</aside>
+<main>
+<header class="top"><div><h1>Creator workspace</h1><p>Plan, measure and prepare original content — in one free toolkit.</p></div><a class="button subtle" href="https://github.com/MinhTamEBP/x-creator-growth-toolkit/issues" target="_blank" rel="noopener">Share feedback</a></header>
+<section class="view" id="scheduler" data-panel>
+<div class="section-head"><div><h2>Time zone scheduler</h2><p>Plan one posting time for audiences around the world.</p></div></div>
+<div class="two-col">
+<form class="card" id="time-form"><h3>Posting time</h3><label for="source-zone">Source time zone</label><select id="source-zone"></select><div class="form-row"><div><label for="source-date">Date</label><input id="source-date" type="date" required></div><div><label for="source-time">Time</label><input id="source-time" type="time" value="20:30" required></div></div><label for="fold">Repeated local time (DST)</label><select id="fold"><option value="">Ask if ambiguous</option><option value="0">First occurrence</option><option value="1">Second occurrence</option></select><fieldset><legend>Audience time zones</legend><div id="targets" class="choices"></div></fieldset><button class="button primary" type="submit">Convert time</button><p class="error" id="time-error" role="alert"></p></form>
+<div class="card results"><div class="card-head"><h3>Audience clocks</h3><button class="button small" id="copy-times" type="button">Copy times</button></div><div id="time-results" class="clock-list" aria-live="polite"></div><p class="hint">Conversion only; this does not predict the best posting time or guarantee impressions.</p></div>
+</div></section>
+<section class="view" id="analytics" data-panel hidden>
+<div class="section-head"><div><h2>Engagement analytics</h2><p>Calculate a transparent rate from your own counts.</p></div></div>
+<div class="two-col"><form class="card" id="analytics-form"><h3>Post metrics</h3><div class="form-row"><div><label for="impressions">Impressions</label><input id="impressions" type="number" min="0" step="1" value="3000" required></div><div><label for="likes">Likes</label><input id="likes" type="number" min="0" step="1" value="50" required></div><div><label for="replies">Replies</label><input id="replies" type="number" min="0" step="1" value="13" required></div><div><label for="reposts">Reposts</label><input id="reposts" type="number" min="0" step="1" value="6" required></div><div><label for="bookmarks">Bookmarks</label><input id="bookmarks" type="number" min="0" step="1" value="11" required></div></div><button class="button primary" type="submit">Calculate</button><hr><h3>Import CSV</h3><p class="hint">Required columns: impressions, likes, replies, reposts, bookmarks. Up to 5 MB.</p><label class="file-label">Choose CSV file<input type="file" id="csv-file" accept=".csv,text/csv"></label><button class="button small" type="button" id="sample-csv">Load synthetic sample</button><p id="analytics-error" class="error" role="alert"></p></form><div class="card"><div class="card-head"><h3>Summary</h3><span class="label" id="metric-label">Sample counts</span></div><div class="rate"><span>Engagement rate</span><strong id="rate">—</strong><small>Custom calculation</small></div><div class="metric-grid"><div><small>Impressions</small><strong id="metric-impressions">—</strong></div><div><small>Interactions</small><strong id="metric-engagements">—</strong></div></div><div id="metric-bars" class="bars"></div><p class="hint">100 × (likes + replies + reposts + bookmarks) ÷ impressions. Not the official X metric. Zero impressions: unavailable.</p></div></div>
+</section>
+<section class="view" id="hooks" data-panel hidden><div class="section-head"><div><h2>Hook library</h2><p>Start with 12 editable prompts, then make the story your own.</p></div></div><div class="card topic-card"><label for="hook-topic">Your topic</label><input id="hook-topic" value="AI agents" maxlength="200"><p class="hint">Only describe experiments or results that actually happened.</p></div><div class="hook-grid" id="hook-grid" aria-live="polite"></div><p class="error" id="hook-error" role="alert"></p></section>
+<section class="view" id="planner" data-panel hidden><div class="section-head"><div><h2>Content planner</h2><p>Build an editable calendar of draft ideas. Nothing is published.</p></div></div><div class="two-col planner-layout"><form class="card" id="planner-form"><h3>Plan settings</h3><label for="plan-date">Start date</label><input id="plan-date" type="date" required><label for="plan-days">Number of days</label><input id="plan-days" type="number" min="1" max="366" value="30" required><label for="topics">Topics (one per line)</label><textarea id="topics" rows="5" required>AI agents
+Creator tools
+Building with AI</textarea><button class="button primary" type="submit">Generate plan</button><p class="error" id="plan-error" role="alert"></p></form><div class="card plan-card"><div class="card-head"><h3>Draft calendar</h3><button class="button small" id="export-plan" disabled>Export CSV</button></div><p id="plan-count" class="hint">Create a plan to get started.</p><div class="table-scroll" tabindex="0"><table><thead><tr><th>Date</th><th>Topic</th><th>Draft hook</th></tr></thead><tbody id="plan-body"></tbody></table></div></div></div></section>
+<section class="view" id="formatter" data-panel hidden><div class="section-head"><div><h2>Post formatter</h2><p>Clean excess whitespace without changing your words or language.</p></div></div><div class="two-col"><div class="card"><div class="card-head"><h3>Original draft</h3><button class="button small" id="clear-draft">Clear</button></div><label class="sr-only" for="draft-post">Draft post</label><textarea id="draft-post" rows="12" placeholder="Paste your draft in any language…"></textarea><p class="hint">English, Vietnamese, Japanese, Portuguese and other Unicode text supported.</p></div><div class="card"><div class="card-head"><h3>Formatted draft</h3><button class="button small" id="copy-draft">Copy text</button></div><label class="sr-only" for="formatted">Formatted draft</label><textarea id="formatted" rows="12" readonly placeholder="Cleaned text appears here…"></textarea><div class="footer-row"><span class="hint">Unicode code points (not X weighted count)</span><strong id="char-count">0</strong></div></div></div></section>
+<footer>Independent open-source project by MinhTamEBP. Not affiliated with X. <a href="https://github.com/MinhTamEBP/x-creator-growth-toolkit/blob/main/LICENSE">MIT license</a></footer>
+</main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body></html>
