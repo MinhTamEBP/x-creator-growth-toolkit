@@ -1,0 +1,14 @@
+[
+  {"id":"lesson","format":"Lesson learned","template":"I tried {topic}. Here's what actually changed."},
+  {"id":"before-after","format":"Before and after","template":"Before I explored {topic}, I assumed one thing. The result challenged it."},
+  {"id":"tradeoff","format":"Trade-off","template":"The trade-off with {topic} is worth discussing."},
+  {"id":"test","format":"Experiment","template":"I ran a small test of {topic}. Here is the setup and what I found."},
+  {"id":"mistake","format":"Mistake","template":"One mistake I made while exploring {topic} was avoidable."},
+  {"id":"workflow","format":"Workflow","template":"Here is a practical workflow for {topic}, from idea to result."},
+  {"id":"question","format":"Open question","template":"What would you change about this approach to {topic}?"},
+  {"id":"comparison","format":"Comparison","template":"Two approaches to {topic}, and the difference that mattered to me."},
+  {"id":"limits","format":"Limitations","template":"What {topic} does well, and where I still need human judgment."},
+  {"id":"update","format":"Update","template":"A small update on my {topic} experiment: what worked and what did not."},
+  {"id":"checklist","format":"Checklist","template":"My checklist before relying on {topic} in a real workflow."},
+  {"id":"reflection","format":"Reflection","template":"One thing I am still figuring out about {topic}."}
+]

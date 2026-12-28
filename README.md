@@ -15,7 +15,36 @@ automate replies, or require any credentials or AI API.
 | `content_planner.py` | Generate an editable daily CSV content plan |
 | `post_formatter.py` | Clean whitespace while preserving multilingual text and punctuation |
 
-## Quick start
+## Web app (v1.1)
+
+The five tools are also available in a static, browser-based dashboard in
+[`docs/`](docs/). No Python installation is required to use a hosted copy,
+no account or API key is needed, and user-entered data is processed locally
+in the browser. The site includes a timezone converter, manual and CSV
+analytics, a topic-customizable hook library, a 30-day planner with CSV
+export, and Unicode-preserving post formatting.
+
+To preview locally (requires Python only for this development server):
+
+```sh
+python -m http.server 8000 --directory docs
+```
+
+Open http://localhost:8000/ in a modern browser. JavaScript modules require
+an HTTP(S) URL rather than opening `index.html` directly from disk.
+
+For deployment, configure GitHub Pages to deploy from the main branch's
+`/docs` folder. The static app does not need a backend or a build step.
+The source remains MIT licensed. Browser time conversion uses IANA time
+zone information available in your browser.
+
+Run the web logic tests with Node.js 20 or newer:
+
+```sh
+node --test tests/web.test.mjs
+```
+
+## Quick start (Python CLI)
 
 Install Python 3.10 or newer. From the repository directory:
 
